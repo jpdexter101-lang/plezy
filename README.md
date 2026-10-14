@@ -114,6 +114,7 @@ sudo moss pad plezy
 - Shuffle a whole movie or TV library
 - Discover hub — Continue Watching, Next Up, trending, and recommendations
 - Continue Watching shows a title held in several libraries or on several servers once, and asks which copy to play
+- Configurable Home rows: merge Recently Added / Recently Released across whichever libraries you pick, or a collections row scoped to specific libraries or collections
 - Cross-server search across every connected Plex, Jellyfin, and Emby server, including actors and directors
 - Filtering, sorting, and alphabetical jump navigation
 - Folder browsing and folder playback — home-video libraries open in folder view

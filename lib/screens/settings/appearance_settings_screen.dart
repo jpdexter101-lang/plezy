@@ -20,6 +20,7 @@ import '../../widgets/settings_builder.dart';
 import '../../widgets/settings_section.dart';
 import 'app_icon_setting.dart';
 import 'merged_recently_added_screen.dart';
+import 'home_layout_settings_screen.dart';
 import 'settings_utils.dart';
 import 'theme_settings_screen.dart';
 
@@ -119,6 +120,18 @@ class AppearanceSettingsScreen extends StatelessWidget {
               ),
             _continueWatchingActionSelector(),
             _episodeActionSelector(),
+            SettingNavigationTile(
+              icon: Symbols.view_quilt_rounded,
+              title: 'Home layout',
+              subtitle: 'Choose rows, libraries, and collection categories',
+              destinationBuilder: (_) => const HomeLayoutSettingsScreen(),
+            ),
+            SettingSwitchTile(
+              pref: SettingsService.hideWatchedInHubs,
+              icon: Symbols.visibility_off_rounded,
+              title: 'Hide watched items in rows',
+              subtitle: 'Fully watched titles leave Home and library Recommended rows. In-progress ones stay.',
+            ),
             SettingSwitchTile(
               pref: SettingsService.useGlobalHubs,
               icon: Symbols.home_rounded,
