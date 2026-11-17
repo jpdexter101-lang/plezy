@@ -99,6 +99,29 @@ void main() {
       expect(result.single.items.map((item) => item.id), ['movie-2024', 'show-2023', 'movie-2020']);
     });
 
+    test('a film in two merged libraries (a shared folder) shows once', () {
+      final hubs = [
+        _hub('library.1.recentlyReleased', [
+          testMediaItem(id: '104873', guid: 'plex://movie/odyssey', originallyAvailableAt: '2026-07-17'),
+        ]),
+        _hub('library.2.recentlyReleased', [
+          testMediaItem(id: '107358', guid: 'plex://movie/odyssey', originallyAvailableAt: '2026-07-17'),
+          testMediaItem(id: '107851', guid: 'plex://movie/citizen', originallyAvailableAt: '2026-05-01'),
+          testMediaItem(id: 'local-1', guid: 'local://1', originallyAvailableAt: '2026-01-01'),
+          testMediaItem(id: 'local-2', guid: 'local://1', originallyAvailableAt: '2026-01-01'),
+        ]),
+      ];
+
+      final result = buildConfiguredHomeSections(
+        sourceHubs: hubs,
+        collections: const [],
+        sections: [_section(HomeSectionKind.recentlyReleased)],
+        rowOrder: const ['custom:merged'],
+      );
+
+      expect(result.single.items.map((item) => item.id), ['104873', '107851', 'local-1', 'local-2']);
+    });
+
     test('items missing the sort field sort after items that have it', () {
       final hubs = [
         _hub('library.1.recentlyAdded', [testMediaItem(id: 'no-date'), testMediaItem(id: 'has-date', addedAt: 10)]),

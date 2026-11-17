@@ -296,7 +296,18 @@ bool _matches(HomeSectionKind kind, MediaHub hub) {
 
 String _compact(String value) => value.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '');
 
+/// One film or show once per row. A merged row joins several libraries, and
+/// when two libraries share a folder (e.g. New Releases also added to
+/// Movies) Plex lists the same file in each under a different ratingKey, so
+/// the row showed every title twice. Plex's own agent guid
+/// (`plex://movie/...`) is the same in both libraries, so it decides.
 List<MediaItem> _dedupe(List<MediaItem> items) {
   final seen = <String>{};
-  return items.where((item) => seen.add(item.globalKey)).toList(growable: false);
+  return items.where((item) => seen.add(_sameTitleKey(item))).toList(growable: false);
+}
+
+String _sameTitleKey(MediaItem item) {
+  final guid = item.guid;
+  if (guid == null || !guid.startsWith('plex://')) return item.globalKey;
+  return '${item.serverId ?? ''}|$guid';
 }
