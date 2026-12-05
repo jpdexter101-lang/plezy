@@ -1,0 +1,56 @@
+name: Merged Rows release
+
+# Builds the "Plezy Merged Rows" Android app (installs next to regular Plezy)
+# and publishes it as a GitHub release on this fork.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. merged-rows-v1)
+        required: true
+
+env:
+  FLUTTER_VERSION: "3.47.1"
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: "stable"
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile --no-example
+
+      - name: Build APKs
+        run: flutter build apk --release --split-per-abi --dart-define=GIT_COMMIT=${{ github.sha }}
+
+      - name: Name the files
+        run: |
+          mkdir out
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk out/plezy-merged-rows-phone-arm64.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk out/plezy-merged-rows-tv-and-older-phones-arm32.apk
+          cp build/app/outputs/flutter-apk/app-x86_64-release.apk out/plezy-merged-rows-x86_64.apk
+          cd out && sha256sum *.apk > SHA256SUMS.txt
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Plezy Merged Rows ($TAG)" --notes-file .github/merged-rows-notes.md
