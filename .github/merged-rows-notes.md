@@ -1,4 +1,4 @@
-An unofficial build of [Plezy](https://github.com/edde746/plezy) by edde746, with one addition: **Merge Recently Added**, which folds the Recently Added rows of the libraries you pick into a single row on Home ([PR #3119](https://github.com/edde746/plezy/pull/3119)).
+An unofficial build of [Plezy](https://github.com/edde746/plezy) by edde746, with one addition: **Merge Recently Added**, which folds the Recently Added rows of the libraries you pick into a single row on Home ([PR #3119](https://github.com/edde746/plezy/pull/3119)). Works with both Plex and Jellyfin servers.
 
 It installs **next to** regular Plezy (it's called "Plezy Merged Rows") and doesn't replace or touch it. It does not check for or install Plezy updates.
 
