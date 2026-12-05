@@ -3,11 +3,8 @@ name: Merged Rows release
 # Builds the "Plezy Merged Rows" Android app (installs next to regular Plezy)
 # and publishes it as a GitHub release on this fork.
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag (e.g. merged-rows-v1)
-        required: true
+  push:
+    tags: ["merged-rows-v*"]
 
 env:
   FLUTTER_VERSION: "3.47.1"
@@ -50,7 +47,7 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ github.ref_name }}
         run: |
           gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Plezy Merged Rows ($TAG)" --notes-file .github/merged-rows-notes.md
