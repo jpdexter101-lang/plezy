@@ -1128,7 +1128,7 @@ class SettingsService extends BaseSharedPreferencesService {
 
   /// Per-library custom row order for a library's own Recommended tab —
   /// keyed by `library.globalKey`, each value an ordered list of that
-  /// library's managed-hub identifiers (see `hubIdentifierMatches` in
+  /// library's managed-hub identifiers (see `withResolvedHeroOverride` in
   /// home_section_builder.dart for why a saved identifier here isn't
   /// compared for exact equality against a fetched hub's own). The
   /// per-library counterpart to [homeRowOrder]. A library absent from this

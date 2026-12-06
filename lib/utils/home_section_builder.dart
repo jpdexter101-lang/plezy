@@ -240,17 +240,6 @@ String? _hubLibraryGlobalKey(MediaHub hub) {
 /// overrides to a library's own Recommended tab, not just the Home screen —
 /// per the spec, Hero settings should follow a row wherever it's
 /// shown, not just its Home appearance.
-/// Whether [hub]'s own *content*-API identifier matches [wantedIdentifier]
-/// — a saved *management*-API identifier (see `home_layout_settings_screen`
-/// / `resolvePlexToken` above for why the two can't be compared for exact
-/// equality). Public so `LibraryRecommendedTab` can sort its fetched hubs
-/// into a library's saved custom row order using the same rule Home's own
-/// row order already relies on.
-bool hubIdentifierMatches(MediaHub hub, String wantedIdentifier) {
-  final actual = hub.identifier ?? hub.id;
-  return actual == wantedIdentifier || actual.startsWith('$wantedIdentifier.');
-}
-
 MediaHub withResolvedHeroOverride(MediaHub hub, Map<String, ManagedHubHeroOverride> overrides) {
   if (overrides.isEmpty) return hub;
   final libraryGlobalKey = _hubLibraryGlobalKey(hub);
