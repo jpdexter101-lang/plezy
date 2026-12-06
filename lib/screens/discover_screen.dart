@@ -49,7 +49,6 @@ import '../services/settings_service.dart';
 import '../widgets/settings_builder.dart';
 import '../widgets/tv_browse_rail.dart';
 import '../widgets/tv_spotlight_scaffold.dart';
-import '../widgets/cycling_media_backdrop.dart';
 import '../mixins/refreshable.dart';
 import '../mixins/tab_visibility_aware.dart';
 import '../i18n/strings.g.dart';

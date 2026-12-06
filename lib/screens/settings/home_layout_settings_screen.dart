@@ -57,6 +57,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
   Future<void> _setContinueWatchingOnHome(bool value) async {
     final settings = await SettingsService.getInstance();
     await settings.write(SettingsService.continueWatchingOnHome, value);
+    if (!mounted) return;
     final libraries = context
         .read<LibrariesProvider>()
         .libraries
@@ -134,6 +135,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
 
   Future<void> _load() async {
     final settings = await SettingsService.getInstance();
+    if (!mounted) return;
     final sections = List.of(settings.read(SettingsService.homeSections));
     final rowOrder = List.of(settings.read(SettingsService.homeRowOrder));
     List<MediaItem> collections = const [];
@@ -145,8 +147,10 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
     }
     final managedRows = <String, List<PlexManagedHub>>{};
 
+    if (!mounted) return;
     final libraryProvider = context.read<LibrariesProvider>();
     if (!libraryProvider.hasLibraries) await libraryProvider.loadLibraries();
+    if (!mounted) return;
     final plexLibraries = context
         .read<LibrariesProvider>()
         .libraries
@@ -238,6 +242,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
   Future<void> _save(List<HomeSectionConfig> sections) async {
     final settings = await SettingsService.getInstance();
     await settings.write(SettingsService.homeSections, sections);
+    if (!mounted) return;
     final libraries = context
         .read<LibrariesProvider>()
         .libraries
@@ -251,11 +256,12 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
       continueWatchingOnHome: _continueWatchingOnHome,
     );
     await settings.write(SettingsService.homeRowOrder, order);
-    if (mounted)
+    if (mounted) {
       setState(() {
         _sections = sections;
         _rowOrder = order;
       });
+    }
   }
 
   Future<void> _editSection(HomeSectionConfig current) async {
@@ -387,7 +393,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
   /// relative position instead of bunching them at the end.
   Future<void> _reorderOrganizerRow(int oldIndex, int newIndex) async {
     final rows = _organizerRows();
-    if (newIndex > oldIndex) newIndex -= 1; // ReorderableListView's own convention
+    // onReorderItem already gives newIndex as the position after removal.
     final movedToken = rows[oldIndex].token;
     final order = List<String>.of(_rowOrder)..remove(movedToken);
     final visibleAfterRemoval = [
@@ -809,7 +815,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   buildDefaultDragHandles: false,
-                  onReorder: _reorderOrganizerRow,
+                  onReorderItem: _reorderOrganizerRow,
                   children: [
                     for (final indexed in _organizerRows().indexed)
                       AnimatedContainer(
@@ -952,7 +958,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
     int newIndex,
   ) async {
     final reordered = List<PlexManagedHub>.of(orderedRows);
-    if (newIndex > oldIndex) newIndex -= 1; // ReorderableListView's own convention
+    // onReorderItem already gives newIndex as the position after removal.
     final moved = reordered.removeAt(oldIndex);
     reordered.insert(newIndex, moved);
     final settings = await SettingsService.getInstance();
@@ -1062,7 +1068,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             buildDefaultDragHandles: false,
-            onReorder: (oldIndex, newIndex) => _reorderLibraryRow(library, rows, oldIndex, newIndex),
+            onReorderItem: (oldIndex, newIndex) => _reorderLibraryRow(library, rows, oldIndex, newIndex),
             children: [
               for (var index = 0; index < rows.length; index++)
                 KeyedSubtree(
@@ -1424,7 +1430,7 @@ class _HomeSectionDialogState extends State<_HomeSectionDialog> {
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<HomeSectionKind>(
-            value: _kind,
+            initialValue: _kind,
             decoration: const InputDecoration(labelText: 'Content'),
             items: [
               for (final kind in HomeSectionKind.values) DropdownMenuItem(value: kind, child: Text(_label(kind))),

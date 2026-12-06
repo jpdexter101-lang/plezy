@@ -16,12 +16,10 @@ import 'home_layout_sync_service.dart';
 /// profile's layout.
 class HomeLayoutSyncBinder {
   HomeLayoutSyncBinder({
-    required ActiveProfileProvider activeProfile,
-    required ConnectionRegistry connections,
-    required ProfileConnectionRegistry profileConnections,
-  }) : _activeProfile = activeProfile,
-       _connections = connections,
-       _profileConnections = profileConnections {
+    required this._activeProfile,
+    required this._connections,
+    required this._profileConnections,
+  }) {
     _activeProfile.addListener(_onProfileChanged);
     _onProfileChanged();
   }
