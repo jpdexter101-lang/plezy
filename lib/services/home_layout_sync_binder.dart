@@ -15,11 +15,7 @@ import 'home_layout_sync_service.dart';
 /// on the account that token belongs to, and the owner's copy is not this
 /// profile's layout.
 class HomeLayoutSyncBinder {
-  HomeLayoutSyncBinder({
-    required this._activeProfile,
-    required this._connections,
-    required this._profileConnections,
-  }) {
+  HomeLayoutSyncBinder({required this._activeProfile, required this._connections, required this._profileConnections}) {
     _activeProfile.addListener(_onProfileChanged);
     _onProfileChanged();
   }
