@@ -426,8 +426,8 @@ class _CatalogSpotlightBackgroundState extends State<_CatalogSpotlightBackground
             child: _HeroCastRow(item: widget.item!, client: widget.client),
           ),
         if (widget.hasPrevious)
-          _buildChevron(context, alignment: Alignment.centerLeft, icon: Icons.chevron_left_rounded),
-        if (widget.hasNext) _buildChevron(context, alignment: Alignment.centerRight, icon: Icons.chevron_right_rounded),
+          _buildChevron(context, alignment: Alignment.centerLeft, icon: Symbols.chevron_left_rounded),
+        if (widget.hasNext) _buildChevron(context, alignment: Alignment.centerRight, icon: Symbols.chevron_right_rounded),
       ],
     );
   }

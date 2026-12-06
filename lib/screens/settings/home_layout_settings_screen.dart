@@ -18,6 +18,7 @@ import '../../utils/home_section_builder.dart'
     show continueWatchingHeroOverrideKey, continueWatchingRowToken, libraryContinueWatchingHeroOverrideKey;
 import '../../services/home_layout_sync_service.dart';
 import '../../utils/platform_detector.dart';
+import '../../widgets/app_icon.dart';
 import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_page.dart';
@@ -535,10 +536,10 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
     Future<void> Function(List<String> keys)? onReorder,
   }) {
     return FocusableListTile(
-      leading: const Icon(Symbols.reorder_rounded),
+      leading: const AppIcon(Symbols.reorder_rounded),
       title: Text(title),
       subtitle: Text(subtitle),
-      trailing: const Icon(Symbols.chevron_right_rounded),
+      trailing: const AppIcon(Symbols.chevron_right_rounded),
       onTap: () async {
         await Navigator.push(
           context,
@@ -724,7 +725,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
                   ? 'On: this device shares row order, rows, Hero and Auto-slide with your other devices.'
                   : 'Off: this device keeps its own layout.',
             );
-            const leading = Icon(Symbols.devices_rounded);
+            const leading = AppIcon(Symbols.devices_rounded);
             final tile = tv
                 ? FocusableListTile(
                     leading: leading,
@@ -755,7 +756,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
 
                     const syncTitle = Text('Sync now');
                     final syncSubtitle = Text(status);
-                    const syncLeading = Icon(Symbols.sync_rounded);
+                    const syncLeading = AppIcon(Symbols.sync_rounded);
                     return tv
                         ? FocusableListTile(
                             leading: syncLeading,
@@ -784,7 +785,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
         children: [
           ExpansionTile(
             initiallyExpanded: false,
-            leading: const Icon(Symbols.sync_rounded),
+            leading: const AppIcon(Symbols.sync_rounded),
             title: const Text('Manage Plex rows in Plezy'),
             subtitle: const Text('Open to organize the Home-selected rows'),
             children: [
@@ -822,7 +823,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
                           index: indexed.$1,
                           child: ListTile(
                             dense: true,
-                            leading: const Icon(Symbols.drag_indicator_rounded),
+                            leading: const AppIcon(Symbols.drag_indicator_rounded),
                             title: Text(indexed.$2.label),
                             trailing: Wrap(
                               spacing: 2,
@@ -882,7 +883,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
                                   )
                                 else
                                   IconButton(
-                                    icon: const Icon(Symbols.close_rounded),
+                                    icon: const AppIcon(Symbols.close_rounded),
                                     tooltip: 'Remove from Home',
                                     onPressed: () => _removeRowFromHome(indexed.$2.token),
                                   ),
@@ -1071,7 +1072,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
                     index: index,
                     child: ListTile(
                       dense: true,
-                      leading: const Icon(Symbols.drag_indicator_rounded),
+                      leading: const AppIcon(Symbols.drag_indicator_rounded),
                       title: Text(rows[index].title),
                       subtitle: rows[index].deletable ? const Text('Custom Plex row') : null,
                       trailing: Wrap(
@@ -1165,7 +1166,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
                           ),
                           if (rows[index].deletable)
                             IconButton(
-                              icon: const Icon(Symbols.delete_outline_rounded),
+                              icon: const AppIcon(Symbols.delete_outline_rounded),
                               tooltip: 'Remove Hub',
                               onPressed: () async {
                                 final client = context.read<MultiServerProvider>().getPlexClientForServer(
@@ -1270,7 +1271,7 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
                 subtitle: 'Shows the cast along the bottom of a hero banner. Off keeps just the title and summary.',
               ),
             ListTile(
-              leading: const Icon(Symbols.settings_backup_restore_rounded),
+              leading: const AppIcon(Symbols.settings_backup_restore_rounded),
               title: const Text('Reset hero layout to stock Plezy'),
               subtitle: const Text(
                 'Turns off every row\'s hero setting and brings back the '
@@ -1289,18 +1290,18 @@ class _HomeLayoutSettingsScreenState extends State<HomeLayoutSettingsScreen> {
               const ListTile(title: Text('No custom rows yet'), subtitle: Text('Use Add Home row to create one.')),
             for (final section in _sections)
               ListTile(
-                leading: const Icon(Symbols.tune_rounded),
+                leading: const AppIcon(Symbols.tune_rounded),
                 title: Text(section.title),
                 subtitle: Text(_label(section.kind)),
                 onTap: () => _editSection(section),
                 trailing: IconButton(
-                  icon: const Icon(Symbols.delete_outline_rounded),
+                  icon: const AppIcon(Symbols.delete_outline_rounded),
                   tooltip: 'Remove row',
                   onPressed: () => _deleteSection(section),
                 ),
               ),
             ListTile(
-              leading: const Icon(Symbols.add_rounded),
+              leading: const AppIcon(Symbols.add_rounded),
               title: const Text('Add Home row'),
               subtitle: const Text('Choose a category; the new row is added to Organizer automatically'),
               onTap: _addSection,
