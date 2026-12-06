@@ -1187,7 +1187,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     return _tvToolbarOverlayWidget = TvToolbarOverlay(child: _buildOverlaidAppBar());
   }
 
-
   /// Selecting a Hero row's item on TV — "clicking the banner" — mirrors PC's
   /// hero card tap exactly (same Organizer-configured
   /// heroCardTapAction setting). Plain rows

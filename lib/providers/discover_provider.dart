@@ -1109,7 +1109,8 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
   /// the copies the rows absorbed.
   /// With "hide watched items in rows" on, hub items are watched too so a
   /// title marked watched leaves its row right away (#2159).
-  Iterable<MediaItem> get _watchStateItems => (_hideWatchedInHubs ? _visibleItems : _onDeck).followedBy(_continueWatchingCopyItems);
+  Iterable<MediaItem> get _watchStateItems =>
+      (_hideWatchedInHubs ? _visibleItems : _onDeck).followedBy(_continueWatchingCopyItems);
 
   bool get _hideWatchedInHubs => SettingsService.instanceOrNull?.read(SettingsService.hideWatchedInHubs) ?? false;
 
