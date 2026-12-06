@@ -1,10 +1,13 @@
 name: Merged Rows release
 
 # Builds the "Plezy Merged Rows" Android app (installs next to regular Plezy)
-# and publishes it as a GitHub release on this fork.
+# and publishes it as a GitHub release on this fork. A push to a test branch
+# builds the APKs only: they land as a workflow artifact and no release is
+# published.
 on:
   push:
     tags: ["merged-rows-v*"]
+    branches: ["release/hero-rows"]
 
 env:
   FLUTTER_VERSION: "3.47.1"
@@ -44,7 +47,16 @@ jobs:
           cp build/app/outputs/flutter-apk/app-x86_64-release.apk out/plezy-merged-rows-x86_64.apk
           cd out && sha256sum *.apk > SHA256SUMS.txt
 
+      - name: Keep test APKs
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: plezy-merged-rows-test-apks
+          path: out/*
+          retention-days: 14
+
       - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/merged-rows-v')
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
