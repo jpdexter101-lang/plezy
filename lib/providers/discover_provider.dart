@@ -327,8 +327,10 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
   /// [buildConfiguredHomeSections] (as a normal, reorderable/removable
   /// Organizer row) rather than rendered as a screen-level fixture — see
   /// `SettingsService.continueWatchingOnHome`.
+  static const _continueWatchingHubId = 'continue_watching';
+
   MediaHub get _continueWatchingHub => MediaHub(
-    id: 'continue_watching',
+    id: _continueWatchingHubId,
     title: t.discover.continueWatching,
     type: 'mixed',
     identifier: '_continue_watching_',
@@ -1011,10 +1013,14 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
 
     await Future.wait([
       if (_isInContinueWatching(globalKey)) refreshContinueWatching(),
-      if (_hubs.any((hub) => hub.items.any((item) => item.globalKey == globalKey)))
+      if (_hubs.any((hub) => !_isContinueWatchingHub(hub) && hub.items.any((item) => item.globalKey == globalKey)))
         _refreshHubItem(ServerId(serverId), source.id, globalKey),
     ]);
   }
+
+  /// The Continue Watching row folded into [_hubs] reconciles through
+  /// [refreshContinueWatching], never an in-place splice (#2950).
+  bool _isContinueWatchingHub(MediaHub hub) => hub.id == _continueWatchingHubId;
 
   bool _isInContinueWatching(String globalKey) =>
       _onDeck.followedBy(_continueWatchingCopyItems).any((item) => item.globalKey == globalKey);
@@ -1034,6 +1040,7 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     List<MediaHub>? updatedHubs;
     for (var i = 0; i < _hubs.length; i++) {
       final hub = _hubs[i];
+      if (_isContinueWatchingHub(hub)) continue;
       final itemIndex = hub.items.indexWhere((item) => item.globalKey == sourceGlobalKey);
       if (itemIndex != -1) {
         final newItems = List<MediaItem>.from(hub.items);

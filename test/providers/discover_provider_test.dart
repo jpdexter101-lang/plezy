@@ -1155,7 +1155,7 @@ void main() {
 
       expect(client.fetchedItemIds, ['ep-1']);
       expect(provider.onDeck.single.parentThumbPath, isNull);
-      expect(provider.hubs.single.items.single, same(fullMetadata));
+      expect(provider.hubs.singleWhere((hub) => hub.id == 'recent').items.single, same(fullMetadata));
     });
   });
 
