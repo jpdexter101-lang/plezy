@@ -427,7 +427,8 @@ class _CatalogSpotlightBackgroundState extends State<_CatalogSpotlightBackground
           ),
         if (widget.hasPrevious)
           _buildChevron(context, alignment: Alignment.centerLeft, icon: Symbols.chevron_left_rounded),
-        if (widget.hasNext) _buildChevron(context, alignment: Alignment.centerRight, icon: Symbols.chevron_right_rounded),
+        if (widget.hasNext)
+          _buildChevron(context, alignment: Alignment.centerRight, icon: Symbols.chevron_right_rounded),
       ],
     );
   }
